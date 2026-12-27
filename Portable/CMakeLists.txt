@@ -18,7 +18,9 @@ if(LIGHTTOUCH_ENABLE_NETWORK)
 endif()
 set(LIGHTTOUCH_QEMU_SOURCE "" CACHE PATH "Optional qemu-ios source providing versioned portable headers")
 if(EXISTS "${LIGHTTOUCH_QEMU_SOURCE}/contrib/ios-app/qemu-ios-ui.h")
- set(LIGHTTOUCH_QEMU_INCLUDE_DIRS ${LIGHTTOUCH_QEMU_INCLUDE_DIRS})
+ set(LIGHTTOUCH_QEMU_INCLUDE_DIRS
+     "${LIGHTTOUCH_QEMU_SOURCE}/contrib/ios-app"
+     "${LIGHTTOUCH_QEMU_SOURCE}/contrib/macos-app")
 else()
  set(LIGHTTOUCH_QEMU_ENGINE_INCLUDE_DIR "${CMAKE_CURRENT_LIST_DIR}/../crates/lighttouch-sys/engine-include" CACHE PATH "Bundled QEMU ABI headers")
  if(NOT EXISTS "${LIGHTTOUCH_QEMU_ENGINE_INCLUDE_DIR}/qemu-ios-ui.h")
