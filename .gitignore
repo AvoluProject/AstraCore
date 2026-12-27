@@ -1,0 +1,7 @@
+/target/
+/build/
+/cmake-build-*/
+*.profraw
+*.gcda
+*.gcno
+.DS_Store
